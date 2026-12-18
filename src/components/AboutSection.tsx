@@ -14,49 +14,37 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-24 lg:py-28 bg-[#F7F5F1]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section id="about" className="py-20 sm:py-28 bg-[#F7F5F1]">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-5"
           >
-            <p className="text-[13px] font-medium tracking-[0.06em] text-[#8A6A3D] uppercase" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
-              {t.about.eyebrow}
-            </p>
-            <h2 className="mt-4 font-serif text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.015em] text-[#14181C] max-w-[620px]">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-8 h-px bg-[#8A6A3D]" aria-hidden="true" />
+              <p className="text-[12px] sm:text-[13px] font-medium tracking-[0.14em] text-[#7A5C35] uppercase" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
+                {t.about.eyebrow}
+              </p>
+            </div>
+            <h2 className="font-serif text-[clamp(2.1rem,4vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14181C] max-w-[620px]">
               {t.about.title}
             </h2>
-            <p className="mt-6 text-[16px] leading-[1.8] text-[#4A4E54] max-w-[600px]">
+            <p className="mt-7 text-[16px] leading-[1.9] text-[#4A4E54] max-w-[560px]">
               {t.about.body}
             </p>
-            <p className="mt-4 text-[16px] leading-[1.8] text-[#4A4E54] max-w-[600px]">
+            <p className="mt-4 text-[16px] leading-[1.9] text-[#4A4E54] max-w-[560px]">
               {t.about.body2}
             </p>
 
-            <div className="mt-12">
-              <p className="text-[12px] font-medium tracking-[0.06em] text-[#6A6E74] uppercase mb-6" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
-                {t.about.leadership}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {TEAM.map((person) => (
-                  <div key={person.name} className="flex items-start gap-4 border-t border-[#E3DDD3] pt-5">
-                    <div className="w-12 h-12 shrink-0 bg-[#14181C] text-[#F7F5F1] flex items-center justify-center text-[14px] font-medium tracking-[0.04em]">
-                      {person.initials}
-                    </div>
-                    <div>
-                      <p className="text-[16px] font-medium text-[#14181C] leading-snug">
-                        {lang === 'ur' ? person.nameUr : person.name}
-                      </p>
-                      <p className="mt-1 text-[13px] text-[#6A5A3A]">
-                        {lang === 'ur' ? person.roleUr : person.role}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+            <div className="mt-10 flex items-center gap-4 pt-8 border-t border-[#DDD7CB]">
+              <img src="./images/siddiqui-crest.png" alt="Siddiqui Enterprises crest" className="w-14 h-14 object-contain" />
+              <div>
+                <p className="font-serif text-[22px] text-[#14181C] leading-none">Siddiqui Enterprises</p>
+                <p className="text-[13px] text-[#6A6E74] mt-2">Private Limited · Dina, Punjab</p>
               </div>
             </div>
           </motion.div>
@@ -66,34 +54,47 @@ export const AboutSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"
           >
-            <div className="bg-[#EFECE6] border border-[#E3DDD3] p-6 sm:p-8 lg:p-10">
-              <p className="text-[12px] font-medium tracking-[0.06em] text-[#6A6E74] uppercase mb-8" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
+            <div className="sm:col-span-2 bg-[#14181C] text-[#F7F5F1] p-7 sm:p-8">
+              <p className="text-[12px] font-medium tracking-[0.14em] text-[#C8A97A] uppercase mb-6" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
+                {t.about.leadership}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {TEAM.map((person) => (
+                  <div key={person.name} className="border-t border-[#F7F5F1]/15 pt-5">
+                    <p className="text-[12px] text-[#C8A97A] mb-3 tabular-nums">{person.initials}</p>
+                    <p className="font-serif text-[28px] leading-[1.15] text-[#F7F5F1]">
+                      {lang === 'ur' ? person.nameUr : person.name}
+                    </p>
+                    <p className="mt-3 text-[13px] text-[#CFC9BF]">
+                      {lang === 'ur' ? person.roleUr : person.role}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="sm:col-span-2 bg-[#EFECE6] border border-[#DDD7CB] p-7 sm:p-8">
+              <p className="text-[12px] font-medium tracking-[0.14em] text-[#6A6E74] uppercase mb-8" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
                 {t.about.valuesTitle}
               </p>
-              <div className="space-y-8">
-                {values.map((v) => {
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {values.map((v, i) => {
                   const Icon = v.icon;
                   return (
-                    <div key={v.title} className="flex gap-4">
-                      <div className="w-10 h-10 shrink-0 border border-[#D6D0C6] bg-[#F7F5F1] flex items-center justify-center text-[#6A5A3A]">
-                        <Icon className="w-4.5 h-4.5" strokeWidth={1.5} />
+                    <div key={v.title} className="border-t border-[#D6D0C6] pt-5">
+                      <div className="flex items-center justify-between gap-4 mb-5">
+                        <div className="w-10 h-10 border border-[#D6D0C6] bg-[#F7F5F1] flex items-center justify-center text-[#7A5C35]">
+                          <Icon className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                        </div>
+                        <span className="text-[12px] text-[#8A6A3D] tabular-nums">0{i + 1}</span>
                       </div>
-                      <div>
-                        <h3 className="text-[15px] font-medium text-[#14181C]">{v.title}</h3>
-                        <p className="mt-2 text-[14px] leading-[1.75] text-[#4A4E54] max-w-[420px]">{v.body}</p>
-                      </div>
+                      <h3 className="text-[16px] font-medium text-[#14181C] leading-snug">{v.title}</h3>
+                      <p className="mt-3 text-[14px] leading-[1.8] text-[#4A4E54]">{v.body}</p>
                     </div>
                   );
                 })}
-              </div>
-              <div className="mt-10 pt-8 border-t border-[#D6D0C6] flex items-center gap-4">
-                <img src="./images/siddiqui-crest.png" alt="Siddiqui Enterprises crest" className="w-14 h-14 object-contain" />
-                <div>
-                  <p className="font-serif text-[18px] text-[#14181C]">Siddiqui Enterprises</p>
-                  <p className="text-[13px] text-[#6A6E74] mt-1">Private Limited · Dina, Punjab</p>
-                </div>
               </div>
             </div>
           </motion.div>
@@ -102,3 +103,4 @@ export const AboutSection: React.FC = () => {
     </section>
   );
 };
+

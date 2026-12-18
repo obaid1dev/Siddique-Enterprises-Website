@@ -30,28 +30,38 @@ export const ProjectsShowcase: React.FC = () => {
   const handlePointerUp = () => setIsDragging(false);
 
   return (
-    <section id="work" className="py-16 sm:py-24 lg:py-28 bg-[#EFECE6] border-y border-[#E3DDD3]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[720px]"
-        >
-          <p className="text-[13px] font-medium tracking-[0.06em] text-[#8A6A3D] uppercase" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
-            {t.work.eyebrow}
-          </p>
-          <h2 className="mt-4 font-serif text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.015em] text-[#14181C]">
-            {t.work.title}
-          </h2>
-          <p className="mt-4 text-[16px] leading-[1.75] text-[#4A4E54] max-w-[620px]">
+    <section id="work" className="py-20 sm:py-28 bg-[#14181C] text-[#F7F5F1]">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 sm:pb-12 border-b border-[#F7F5F1]/12">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-8 h-px bg-[#C8A97A]" aria-hidden="true" />
+              <p className="text-[12px] sm:text-[13px] font-medium tracking-[0.14em] text-[#C8A97A] uppercase" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
+                {t.work.eyebrow}
+              </p>
+            </div>
+            <h2 className="font-serif text-[clamp(2.1rem,4vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#F7F5F1] max-w-[760px]">
+              {t.work.title}
+            </h2>
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 text-[16px] leading-[1.85] text-[#CFC9BF] max-w-[520px] lg:justify-self-end"
+          >
             {t.work.body}
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
-        {/* Before / after - the one rich moment */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           <div className="lg:col-span-8">
             <div
               ref={containerRef}
@@ -59,7 +69,7 @@ export const ProjectsShowcase: React.FC = () => {
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              className="relative aspect-[4/3] w-full overflow-hidden border border-[#D6D0C6] bg-[#E6E2DA] select-none cursor-ew-resize touch-none"
+              className="relative aspect-[4/3] w-full overflow-hidden border border-[#F7F5F1]/10 bg-[#2A2E33] select-none cursor-ew-resize touch-none"
               role="region"
               aria-label="Before and after project comparison"
             >
@@ -74,24 +84,25 @@ export const ProjectsShowcase: React.FC = () => {
                   src={IMG_BEFORE_STRUCTURE}
                   alt="Raw unfinished structure before finishing work"
                   draggable={false}
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover grayscale-[15%]"
                 />
               </div>
-              <span className="absolute bottom-4 left-4 z-10 px-3 py-1.5 bg-[#14181C]/85 text-[#F7F5F1] text-[11px] font-medium tracking-wide pointer-events-none">
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#14181C]/45 to-transparent pointer-events-none" />
+              <span className="absolute bottom-4 left-4 z-10 px-3 py-1.5 bg-[#14181C]/80 text-[#F7F5F1] text-[11px] font-medium tracking-[0.06em] pointer-events-none">
                 {lang === 'ur' ? 'پہلے' : 'Before'}
               </span>
-              <span className="absolute bottom-4 right-4 z-10 px-3 py-1.5 bg-[#14181C]/85 text-[#F7F5F1] text-[11px] font-medium tracking-wide pointer-events-none">
+              <span className="absolute bottom-4 right-4 z-10 px-3 py-1.5 bg-[#F7F5F1]/92 text-[#14181C] text-[11px] font-medium tracking-[0.06em] pointer-events-none">
                 {lang === 'ur' ? 'بعد میں' : 'After'}
               </span>
-              <div className="absolute top-0 bottom-0 z-20 w-[2px] bg-[#F7F5F1] pointer-events-none" style={{ left: `${sliderPos}%` }}>
-                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-[#14181C] text-[#F7F5F1] border border-[#F7F5F1]/40 flex items-center justify-center">
+              <div className="absolute top-0 bottom-0 z-20 w-px bg-[#F7F5F1] pointer-events-none" style={{ left: `${sliderPos}%` }}>
+                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-[#F7F5F1] text-[#14181C] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
                   <MoveHorizontal className="w-4 h-4" strokeWidth={1.5} />
                 </div>
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between gap-4">
-              <span className="text-[12px] text-[#6A6E74]">
-                {lang === 'ur' ? 'موازنہ دیکھنے کے لیے سلائیڈر کھینچیں' : 'Drag to compare'}
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <span className="text-[12px] text-[#B8B2A8]">
+                {lang === 'ur' ? 'موازنہ دیکھنے کے لیے گھسیٹیں' : 'Drag to compare the transformation'}
               </span>
               <input
                 type="range"
@@ -100,34 +111,46 @@ export const ProjectsShowcase: React.FC = () => {
                 max={96}
                 value={sliderPos}
                 onChange={(e) => setSliderPos(Number(e.target.value))}
-                className="w-40 accent-[#14181C]"
+                className="w-40 accent-[#C8A97A]"
               />
             </div>
           </div>
 
           <div className="lg:col-span-4 pb-2">
-            <p className="text-[12px] text-[#6A6E74] tracking-[0.04em]">
+            <p className="text-[12px] text-[#C8A97A] tracking-[0.12em] uppercase" style={{ letterSpacing: lang === 'ur' ? '0' : undefined }}>
               {lang === 'ur' ? 'دینہ و جہلم، پنجاب' : 'Dina & Jhelum, Punjab'}
             </p>
-            <h3 className="mt-3 font-serif text-[28px] sm:text-[32px] font-medium leading-[1.2] text-[#14181C]">
+            <h3 className="mt-4 font-serif text-[30px] sm:text-[36px] font-medium leading-[1.15] text-[#F7F5F1]">
               {lang === 'ur' ? 'کچی تعمیر سے مکمل اندرونی فنش تک' : 'From bare structure to finished interior'}
             </h3>
-            <p className="mt-4 text-[15px] leading-[1.75] text-[#4A4E54]">
+            <p className="mt-5 text-[15px] leading-[1.85] text-[#CFC9BF]">
               {lang === 'ur'
                 ? 'ایک کچی کنکریٹ ساخت کو جپسم فالس سیلنگ، فلوٹڈ WPC وال پینلنگ اور ہموار پینٹ ورک کے ساتھ مکمل رہائشی اندرونی جگہ میں بدل دیا گیا۔'
                 : 'A bare concrete structure turned into a finished living space with gypsum false ceiling, fluted WPC wall paneling, and smooth paint work — measured, built, and handed over by our team.'}
             </p>
+            <div className="mt-8 pt-6 border-t border-[#F7F5F1]/12 grid grid-cols-2 gap-6">
+              <div>
+                <p className="font-serif text-[28px] text-[#F7F5F1]">01</p>
+                <p className="mt-2 text-[13px] leading-[1.7] text-[#B8B2A8]">{lang === 'ur' ? 'سائٹ وزٹ اور پیمائش' : 'Site visit and measurement'}</p>
+              </div>
+              <div>
+                <p className="font-serif text-[28px] text-[#F7F5F1]">02</p>
+                <p className="mt-2 text-[13px] leading-[1.7] text-[#B8B2A8]">{lang === 'ur' ? 'مواد اور فنش کی منتخبی' : 'Material and finish selection'}</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Project photo gallery */}
-        <div className="mt-16 sm:mt-20 pt-12 border-t border-[#D6D0C6]">
-          <div className="max-w-[640px]">
-            <h3 className="font-serif text-[28px] sm:text-[32px] font-medium leading-[1.2] text-[#14181C]">{t.work.galleryTitle}</h3>
-            <p className="mt-3 text-[15px] leading-[1.75] text-[#4A4E54]">{t.work.galleryBody}</p>
+        <div className="mt-16 sm:mt-20 pt-10 border-t border-[#F7F5F1]/12">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+            <div>
+              <h3 className="font-serif text-[30px] sm:text-[36px] font-medium leading-[1.2] text-[#F7F5F1]">{t.work.galleryTitle}</h3>
+              <p className="mt-3 text-[15px] leading-[1.75] text-[#B8B2A8] max-w-[560px]">{t.work.galleryBody}</p>
+            </div>
+            <p className="text-[12px] text-[#8E8A84] tabular-nums">{PROJECT_PHOTOS.length} {lang === 'ur' ? 'تصاویر' : 'photos'}</p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {PROJECT_PHOTOS.map((photo, i) => (
               <motion.figure
                 key={photo.src}
@@ -136,18 +159,19 @@ export const ProjectsShowcase: React.FC = () => {
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.3, delay: Math.min(i * 0.03, 0.25) }}
                 className={[
-                  'group relative overflow-hidden bg-[#E6E2DA] border border-[#E3DDD3]',
-                  photo.span === 'wide' ? 'col-span-2 aspect-[4/3]' : 'col-span-1 aspect-[3/4]',
+                  'group relative overflow-hidden bg-[#2A2E33] border border-[#F7F5F1]/8',
+                  photo.span === 'wide' ? 'col-span-2 aspect-[16/10]' : 'col-span-1 aspect-[4/5]',
                 ].join(' ')}
               >
                 <img
                   src={photo.src}
                   alt={lang === 'ur' ? photo.altUr : photo.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />
-                <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#14181C]/65 to-transparent px-3 py-3 sm:px-4 sm:py-4">
-                  <span className="text-[11px] sm:text-[12px] text-[#F7F5F1] font-medium">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14181C]/70 via-transparent to-transparent opacity-80" />
+                <figcaption className="absolute bottom-0 left-0 right-0 px-4 py-4 sm:px-5">
+                  <span className="text-[12px] sm:text-[13px] text-[#F7F5F1] font-medium">
                     {lang === 'ur' ? photo.captionUr : photo.caption}
                   </span>
                 </figcaption>
