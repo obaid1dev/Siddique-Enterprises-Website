@@ -5,6 +5,7 @@ export const strings = {
     nav: { services: 'Services', work: 'Our work', about: 'About', contact: 'Contact', book: 'Book a site visit' },
     hero: {
       eyebrow: 'Dina, Punjab · Working across Pakistan',
+      tagline: 'Give Your Old Home a Brand-New Life',
       title: 'Stone textures and interior finishes built to last.',
       body: 'Siddiqui Enterprises handles exterior stone textures, gypsum and imported ceilings, wall paneling, paint work, and Panaflex signage for homes and commercial projects. We visit the site, show samples, and carry the work through to handover.',
       ctaPrimary: 'See our work',
@@ -80,6 +81,8 @@ export const strings = {
     nav: { services: 'سروسز', work: 'ہمارا کام', about: 'ہمارے بارے میں', contact: 'رابطہ', book: 'سائٹ وزٹ بک کریں' },
     hero: {
       eyebrow: 'دینہ، پنجاب · پورے پاکستان میں خدمات',
+      tagline: '???? ????? ??? ?? ??? ????? ???',
+      tagline: 'اپنے پرانے گھر کو نئی زندگی دیں',
       title: 'پتھر کی ٹیکسچر اور اندرونی فنشنگ، جو ٹکے۔',
       body: 'صدیقی انٹرپرائزز بیرونی پتھر کی ٹیکسچر، جپسم اور امپورٹڈ سیلنگ، وال پینلنگ، پینٹ ورک اور پینافلیکس سائن بورڈ کا کام گھروں اور کمرشل منصوبوں کے لیے کرتا ہے۔ ہم سائٹ پر آتے ہیں، سیمپل دکھاتے ہیں، اور کام مکمل ہونے تک ساتھ رہتے ہیں۔',
       ctaPrimary: 'ہمارا کام دیکھیں',

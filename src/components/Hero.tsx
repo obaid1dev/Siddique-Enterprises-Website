@@ -26,6 +26,10 @@ export const Hero: React.FC = () => {
               </p>
             </div>
 
+            <p className="font-serif text-[24px] sm:text-[30px] leading-[1.2] text-[#7A5C35] italic mb-5">
+              {t.hero.tagline}
+            </p>
+
             <h1 className="font-serif text-[clamp(2.6rem,5.2vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.03em] text-[#14181C] text-balance">
               {t.hero.title}
             </h1>
